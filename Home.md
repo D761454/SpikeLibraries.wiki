@@ -17,7 +17,7 @@ This page and the Wiki as a whole are here to provide info on each library in-de
   * [Spike Maths Library (SML)](#Spike-Maths-Library-(SML))
   * [Debug logger](#Debug-logger)
   * [Memory System](#Memory-System)
-  * [File Helpers](#File-Helpers)
+  * [File Accessor](#File-Accessor)
   * [IO Comp](#IO-Comp)
   * [Asset Importer](#Asset-Importer)
 * [Miscellaneous](#Miscellaneous)
@@ -47,7 +47,7 @@ This page and the Wiki as a whole are here to provide info on each library in-de
 
 ## Memory System
 
-## File Helpers
+## File Accessor
 
 ## IO Comp
 
