@@ -14,7 +14,7 @@ This page and the Wiki as a whole are here to provide info on each library in-de
     * [Flagset](#Flagset)
     * [POD IO](#POD-IO)
     * [Misc](#Misc)
-  * [Spike Maths Library (SML)](#Spike-Maths-Library-(SML))
+  * [Spike Maths Library (SML)](#Spike-Maths-Library-SML)
   * [Debug logger](#Debug-logger)
   * [Memory System](#Memory-System)
   * [File Accessor](#File-Accessor)
