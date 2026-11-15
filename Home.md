@@ -41,15 +41,29 @@ All external includes are explicitly housed within the cpp files of the library,
 
 # Libraries
 ## Header only
+
+Some smaller libraries are header only, these are only present where splitting into a header-source configuration would be unnecessary.
+
 ### Timer
+
+The Timer library involves a timer class, allowing users to start and stop a stopwatch, returning the time since start in any of nanoseconds, microseconds, milliseconds or seconds. The most common use-cases include code profiling or delta-time calculation.
 
 ### Error
 
+The Error library houses a basic error struct, holding a code value and an optional message for context. The Error struct can be used for more elegant error handling with added optional context on errors, making debugging easier when such bugs do not cause program failure. The Error struct can be used alongside std::error_code, should a user wish to make use of this. As for the library's error codes enum, this holds all common error types I could think of when it comes to 3D software and games, however this may be expanded as needed.
+
 ### Flagset
+
+The Flagset is a simple wrapper over an integral type defined by the user. The Flagset allows a user to split the integral into SPLITS chunks of bits. This can be used to stack flags atop one-another. For instance, if a class or struct has multiple bools as flags, these may be housed in a Flagset holding uint8_t, reducing the memory footprint. Equally, if a class or struct uses multiple enum flags, depending on the size / used bits for the max value, these may be packed into a flagset to reduce the memory footprint.
 
 ### POD IO
 
+The PodIO library is a simple helper for testing if a struct is a pod, writing and reading a POD to/from file and zero-initialising a POD.
+This is useful on serialising structs to file in one call, such as for file metadata while providing security checks to ensure the desired write/read does so on a POD.
+
 ### Misc
+
+There are some smaller or more simple headers within spike, primarily being aliases or slight modifications/extensions to other classes/containers/systems.
 
 ## Spike Maths Library (SML)
 
