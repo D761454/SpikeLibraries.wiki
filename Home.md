@@ -67,6 +67,10 @@ There are some smaller or more simple headers within spike, primarily being alia
 
 ## Spike Maths Library (SML)
 
+Spike Maths Library (SML) is a mathematics library for 3D software, made to be familiar to individuals used to using 3D maths in common game engines. SML makes use of member and static functions, making code easier to reason about from a glance. 
+
+SML includes common data types for 3D applications, including vectors, quaternions, matrices and miscelaneous types, including rays, bounding box/sphere and a frustum.
+
 ## Debug logger
 
 ## Memory System
