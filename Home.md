@@ -22,7 +22,6 @@ This page and the Wiki as a whole are here to provide info on each library in-de
   * [File Accessor](#File-Accessor)
   * [IO Comp](#IO-Comp)
   * [Asset Importer](#Asset-Importer)
-* [Miscellaneous](#Miscellaneous)
 
 # General
 ## Manually building the libraries
@@ -98,10 +97,16 @@ The first three are self explanatory if you know memory management. However, the
 
 ## File Accessor
 
+The fileacc library contains some helper functions to use when reading/writing to/from file. Including read/write wrappers around basic data and strings, file header parsers to allow for file versioning and file magics, allowing users to parse file version and type for use in e.g. a custom asset system.
 
+The fileacc library also includes a wrapper around yaml-cpp, reducing the required headers while providing all needed functionality and allowing users to add custom serialiseable types to the YAMLData class (granted the user adds a valid encoder / decoder within the source file for the library).
 
 ## IO Comp
 
+The iocomp library acts as a unified callsite for compression/decompression using zlib, zstd and lz4 (WIP), including compress/decompress methods and compress/decompress to/from file too.
+
 ## Asset Importer
 
-# Miscellaneous
+The assetimp library is currently the heaviest library, enabling users to import texture, mesh and shader assets from various file types, currently supporting: obj, gltf/glb, fbx, all common image types, hdr and gltf files.
+
+Shader files require explicit region syntax within a single gltf file to enable successful import and type identification, this syntax is outlined in `aishader.h` alongside the documentation for the asset importer.
