@@ -12,7 +12,9 @@ This page and the Wiki as a whole are here to provide info on each library in-de
     * [Timer](#Timer)
     * [Error](#Error)
     * [Flagset](#Flagset)
+    * [Toggleset](#Toggleset)
     * [POD IO](#POD-IO)
+    * [Hashes](#Hashes)
     * [Misc](#Misc)
   * [Spike Maths Library (SML)](#Spike-Maths-Library-SML)
   * [Debug logger](#Debug-logger)
@@ -56,10 +58,18 @@ The Error library houses a basic error struct, holding a code value and an optio
 
 The Flagset is a simple wrapper over an integral type defined by the user. The Flagset allows a user to split the integral into SPLITS chunks of bits. This can be used to stack flags atop one-another. For instance, if a class or struct has multiple bools as flags, these may be housed in a Flagset holding uint8_t, reducing the memory footprint. Equally, if a class or struct uses multiple enum flags, depending on the size / used bits for the max value, these may be packed into a flagset to reduce the memory footprint.
 
+### Toggleset
+
+The toggleset is similar to the flagset in that it is a wrapper around a unsinged integral value, a uint64_t to be precise. The toggle set differs in functionality, whereby the toggle sets bits may be accessed via index or string key. Upon setting a value via index or key, all other values are set to 0, or false. 
+
 ### POD IO
 
 The PodIO library is a simple helper for testing if a struct is a pod, writing and reading a POD to/from file and zero-initialising a POD.
 This is useful on serialising structs to file in one call, such as for file metadata while providing security checks to ensure the desired write/read does so on a POD.
+
+### Hashes
+
+The Hashes header is a simple header providing access to fnv1a hash functions, returning both 32 and 64 bit hash values, with both runtime and compile time variants. One use of this within the spike engine was to provide a unique identifier for different built-in on custom components based on their name.
 
 ### Misc
 
@@ -69,13 +79,26 @@ There are some smaller or more simple headers within spike, primarily being alia
 
 Spike Maths Library (SML) is a mathematics library for 3D software, made to be familiar to individuals used to using 3D maths in common game engines. SML makes use of member and static functions, making code easier to reason about from a glance. 
 
-SML includes common data types for 3D applications, including vectors, quaternions, matrices and miscelaneous types, including rays, bounding box/sphere and a frustum.
+SML includes common data types for 3D applications, including vectors, quaternions, matrices and miscellaneous types, including rays, bounding box/sphere and a frustum.
 
 ## Debug logger
 
+The Debugl library is a simple logging system, whereby users may log simple messages, warnings or errors to both a log queue and/or to a log file on their system. 
+
+The logs automatically acquire the source location (C++ 20) from their callsite, with errors automatically logging with their source file and line number within the message.
+
+The log calls use formatted strings using Composite Formatting from std::format, ensuring logging is as simple as possible when tackling complex logs requiring variables.
+
 ## Memory System
 
+The memory system library contains various memory allocators for use within your programs. These allocators include both isolated and manager dependent variants.
+
+The allocators included are Linear (Arena / Bump), Stack, Pool and Dynamic pool.
+The first three are self explanatory if you know memory management. However, the dynamic pool allocator is a wrapper around the pool allocator, enabling dynamic growth through management of a dynamically growing list of pool allocators. This allocator would be ideal when storing large amounts of objects that must undergo fast iteration and may be created / destroyed frequently at runtime.
+
 ## File Accessor
+
+
 
 ## IO Comp
 
