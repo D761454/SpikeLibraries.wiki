@@ -51,15 +51,15 @@ The Timer library involves a timer class, allowing users to start and stop a sto
 
 ### Error
 
-The Error library houses a basic error struct, holding a code value and an optional message for context. The Error struct can be used for more elegant error handling with added optional context on errors, making debugging easier when such bugs do not cause program failure. The Error struct can be used alongside std::error_code, should a user wish to make use of this. As for the library's error codes enum, this holds all common error types I could think of when it comes to 3D software and games, however this may be expanded as needed.
+The Error library houses a basic error struct, holding a code value and an optional message for context. The Error struct can be used for more elegant error handling with added optional context on errors, making debugging easier when such bugs do not cause program failure. The Error struct can be used alongside `std::error_code`, should a user wish to make use of this. As for the library's error codes enum, this holds all common error types I could think of when it comes to 3D software and games, however this may be expanded as needed.
 
 ### Flagset
 
-The Flagset is a simple wrapper over an integral type defined by the user. The Flagset allows a user to split the integral into SPLITS chunks of bits. This can be used to stack flags atop one-another. For instance, if a class or struct has multiple bools as flags, these may be housed in a Flagset holding uint8_t, reducing the memory footprint. Equally, if a class or struct uses multiple enum flags, depending on the size / used bits for the max value, these may be packed into a flagset to reduce the memory footprint.
+The Flagset is a simple wrapper over an integral type defined by the user. The Flagset allows a user to split the integral into SPLITS chunks of bits. This can be used to stack flags atop one-another. For instance, if a class or struct has multiple bools as flags, these may be housed in a Flagset holding `uint8_t`, reducing the memory footprint. Equally, if a class or struct uses multiple enum flags, depending on the size / used bits for the max value, these may be packed into a flagset to reduce the memory footprint.
 
 ### Toggleset
 
-The toggleset is similar to the flagset in that it is a wrapper around a unsinged integral value, a uint64_t to be precise. The toggle set differs in functionality, whereby the toggle sets bits may be accessed via index or string key. Upon setting a value via index or key, all other values are set to 0, or false. 
+The toggleset is similar to the flagset in that it is a wrapper around a unsinged integral value, a `uint64_t` to be precise. The toggle set differs in functionality, whereby the toggle sets bits may be accessed via index or string key. Upon setting a value via index or key, all other values are set to 0, or false. 
 
 ### POD IO
 
@@ -86,7 +86,7 @@ The Debugl library is a simple logging system, whereby users may log simple mess
 
 The logs automatically acquire the source location (C++ 20) from their callsite, with errors automatically logging with their source file and line number within the message.
 
-The log calls use formatted strings using Composite Formatting from std::format, ensuring logging is as simple as possible when tackling complex logs requiring variables.
+The log calls use formatted strings using Composite Formatting from `std::format`, ensuring logging is as simple as possible when tackling complex logs requiring variables.
 
 ## Memory System
 
@@ -99,7 +99,7 @@ The first three are self explanatory if you know memory management. However, the
 
 The fileacc library contains some helper functions to use when reading/writing to/from file. Including read/write wrappers around basic data and strings, file header parsers to allow for file versioning and file magics, allowing users to parse file version and type for use in e.g. a custom asset system.
 
-The fileacc library also includes a wrapper around yaml-cpp, reducing the required headers while providing all needed functionality and allowing users to add custom serialiseable types to the YAMLData class (granted the user adds a valid encoder / decoder within the source file for the library).
+The fileacc library also includes a wrapper around `yaml-cpp`, reducing the required headers while providing all needed functionality and allowing users to add custom serialise-able types to the `YAMLData` class (granted the user adds a valid encoder / decoder within the source file for the library).
 
 ## IO Comp
 
